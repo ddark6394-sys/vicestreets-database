@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vice Streets RP | База Данни</title>
+    <meta name="description" content="Официална база данни и информация за предмети, оръжия, коли, скриптове и персонажи в сървъра Vice Streets RP. Всички права запазени.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body oncontextmenu="return false;">
+    <!-- Scanline overlay for cyber effect -->
+    <div class="scanlines" id="scanlines-effect"></div>
+    
+    <!-- Cyber Grid Background -->
+    <div class="cyber-grid" id="bg-grid"></div>
+
+    <!-- Main Navigation -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <!-- Logo Section -->
+            <div class="logo-wrapper" id="server-logo">
+                <span class="logo-accent">//</span>
+                <span class="logo-text">VICE STREETS</span>
+                <span class="logo-sub">ROLEPLAY</span>
+            </div>
+
+            <!-- Navigation Links & Dropdown -->
+            <nav class="nav-menu" id="nav-links">
+                <a href="#" class="nav-item active" id="nav-home-btn">Начало</a>
+                
+                <!-- Dropdown Trigger Container -->
+                <div class="dropdown-container" id="sections-dropdown-container">
+                    <button class="nav-item dropdown-trigger" id="dropdown-trigger-btn" aria-haspopup="true" aria-expanded="false">
+                        Секции <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <!-- Dropdown Content -->
+                    <div class="dropdown-menu" id="dropdown-sections-menu">
+                        <button class="dropdown-item" data-section="items" id="dd-items-btn">// ПРЕДМЕТИ</button>
+                        <button class="dropdown-item" data-section="weapons" id="dd-weapons-btn">// ОРЪЖИЯ</button>
+                        <button class="dropdown-item" data-section="scripts" id="dd-scripts-btn">// СКРИПТОВЕ</button>
+                        <button class="dropdown-item" data-section="characters" id="dd-characters-btn">// ПЕРСОНАЖИ</button>
+                        <button class="dropdown-item" data-section="cars" id="dd-cars-btn">// КОЛИ</button>
+                    </div>
+                </div>
+
+                <a href="https://discord.gg/vicestreets" target="_blank" class="nav-item external-link" id="nav-discord-btn">Discord</a>
+                <a href="fivem://connect/vicestreets" class="nav-item connect-btn" id="nav-connect-btn">Свържи се</a>
+            </nav>
+
+            <!-- Server Status Widget -->
+            <div class="server-status" id="server-status-widget">
+                <div class="status-pulse" id="status-indicator"></div>
+                <div class="status-text-container">
+                    <span class="status-label">СЪРВЪР: <span class="status-highlight">ОНЛАЙН</span></span>
+                    <span class="status-players">ИГРАЧИ: <span id="online-players-count">142</span>/200</span>
+                </div>
+            </div>
+
+            <!-- Hamburger Button for Mobile -->
+            <button class="hamburger" id="mobile-hamburger-btn" aria-label="Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content" id="main-layout">
+        
+        <!-- Welcome Hero Section (Visible on home) -->
+        <section class="hero-section" id="home-view">
+            <div class="hero-card" id="welcome-hero-card">
+                <div class="cyber-corner top-left"></div>
+                <div class="cyber-corner top-right"></div>
+                <div class="cyber-corner bottom-left"></div>
+                <div class="cyber-corner bottom-right"></div>
+
+                <div class="hero-banner-container">
+                    <img src="server_banner.png" alt="Vice Streets Banner" class="hero-banner-img" id="banner-img">
+                </div>
+
+                <div class="hero-badge" id="hero-badge-version">VICE STREETS DATABASE v2.4</div>
+                <h1 class="hero-title">ДОБРЕ ДОШЛИ В БАЗАТА ДАННИ</h1>
+                <p class="hero-subtitle">Тук ще намерите пълна и защитена информация за всички предмети, оръжия, автомобили, фракции и налични скриптове на територията на Vice Streets Roleplay.</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="hero-explore-btn">РАЗГЛЕДАЙ БАЗАТА</button>
+                    <a href="https://discord.gg/vicestreets" target="_blank" class="btn btn-secondary" id="hero-discord-btn">ДИСКОРД ОБЩНОСТ</a>
+                </div>
+            </div>
+
+            <!-- Home Preview Grid -->
+            <div class="preview-grid" id="home-categories-preview">
+                <!-- Items Preview -->
+                <div class="preview-card" data-target="items" id="home-preview-items">
+                    <div class="preview-icon">📦</div>
+                    <h3>Предмети</h3>
+                    <p>Инвентарни предмети, храни, инструменти и нелегални ресурси.</p>
+                    <span class="preview-link">Виж повече →</span>
+                </div>
+                <!-- Weapons Preview -->
+                <div class="preview-card" data-target="weapons" id="home-preview-weapons">
+                    <div class="preview-icon">🔫</div>
+                    <h3>Оръжия</h3>
+                    <p>Боен арсенал, хладни оръжия и специално оборудване с детайлни статистики.</p>
+                    <span class="preview-link">Виж повече →</span>
+                </div>
+                <!-- Cars Preview -->
+                <div class="preview-card" data-target="cars" id="home-preview-cars">
+                    <div class="preview-icon">🏎️</div>
+                    <h3>Коли</h3>
+                    <p>Автопарк на сървъра - спортни коли, дрифт машини и служебни превозни средства.</p>
+                    <span class="preview-link">Виж повече →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Data Section (Hidden by default, shown when section selected) -->
+        <section class="data-section hidden" id="data-view">
+            <!-- Search and Filter Bar -->
+            <div class="control-bar" id="data-controls">
+                <div class="section-title-wrapper">
+                    <h2 class="section-display-title" id="current-section-title">// ПРЕДМЕТИ</h2>
+                    <span class="section-counter" id="current-section-count">0 намерени</span>
+                </div>
+                
+                <!-- Search Input with Cyber styling -->
+                <div class="search-wrapper" id="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="db-search-input" placeholder="Търсене в секцията..." autocomplete="off">
+                    <span class="search-decor"></span>
+                </div>
+            </div>
+
+            <!-- Grid Container for Dynamic Cards -->
+            <div class="cards-grid" id="cards-container">
+                <!-- Cards will be injected dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Detail Modal Popup (Very premium details overlay) -->
+    <div class="modal-overlay hidden" id="detail-modal">
+        <div class="modal-card" id="detail-modal-card">
+            <button class="modal-close" id="close-modal-btn">×</button>
+            <div class="cyber-corner top-left"></div>
+            <div class="cyber-corner top-right"></div>
+            <div class="cyber-corner bottom-left"></div>
+            <div class="cyber-corner bottom-right"></div>
+            
+            <div class="modal-content" id="detail-modal-body">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Protected Footer -->
+    <footer class="footer" id="main-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p>© 2026 Vice Streets Roleplay. Всички права запазени.</p>
+                <p class="footer-protection-status"><span class="shield-icon">🛡️</span> СИСТЕМА ЗА ЗАЩИТА НА СЪДЪРЖАНИЕТО АКТИВИРАНА</p>
+            </div>
+            <div class="footer-right">
+                <span class="footer-tag">// SECURE DATABASE ACCESS</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JS Script -->
+    <script src="app.js"></script>
+</body>
+</html>
